@@ -1,0 +1,100 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Lora", serif;
+}
+
+:root {
+    --sky: linear-gradient(
+    to bottom,
+    #4C9BC1 0%,
+    #78C6D0 20%,
+    #B5DCCB 55%,
+    #F4D9A5 100%
+  );
+    --mountains: url("img/mountains-day.svg");
+    --back-col: #8eada1;
+}
+
+[data-theme="dark"] {
+    --sky: url("img/stars.svg"),  linear-gradient(
+      to bottom,
+      #0A091D 0%,
+      #19172F 40%,
+      #302746 70%,
+      #4D3D60 100%
+    );
+    --mountains: url("img/mountains-dark.svg");
+    --back-col: #211D3D;
+}
+
+
+body {
+    background: var(--sky);
+}
+
+.sky {
+    height: 100vh;
+    width: 100vw;
+    background-image: var(--mountains);
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    position: relative;
+}
+
+.icon {
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    filter: drop-shadow(0 0 5px #ffff6f)
+        drop-shadow(0 0 70px #ffff6f);
+    cursor: pointer;
+}
+
+.moon-icon {
+    display: none;
+}
+
+.sun-icon {
+    display: block;
+}
+
+[data-theme="dark"] .moon-icon {
+    display: block;
+}
+
+[data-theme="dark"] .sun-icon {
+    display: none;
+}
+
+.colored-back {
+    height: 100vh;
+    width: 100vw;
+    background-color: var(--back-col);
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.heading {
+    height: 90vh;
+    width: auto;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  
+}
+
+h1 {
+    font-size: 4rem;
+}
+
+p {
+    font-size: 2rem;
+}
